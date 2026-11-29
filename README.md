@@ -100,6 +100,13 @@ and FSL foundation's node-wire codec for their canonical spelling.
 [filament-mltl](https://github.com/agent-ix/filament-mltl) and [filament-protocol](https://github.com/agent-ix/filament-protocol) depend on this crate.
 
 
+## Dependency versions
+
+Before the alpha cut, pin each Agent IX Git dependency to a full commit revision
+from `main`. Package-manager pins are also allowed where published. At the cut,
+per-crate release tags become the supported form. Existing tags remain and may
+lag `main`; check the latest tag before choosing one.
+
 ## Building and testing
 
 The repository gate, from [AGENTS.md](AGENTS.md):
