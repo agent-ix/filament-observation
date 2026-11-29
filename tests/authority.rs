@@ -1576,10 +1576,10 @@ fn tc004_owner_resource_maxima_are_pinned() {
     "TC-004",
     "FR-004-AC-1",
     "FR-004-AC-3",
-    "IT-001"
+    "IT-001",
+    "NFR-002-AC-2"
 )]
 #[test]
-// Trace: NFR-002-AC-2, IT-001
 fn tc004_each_public_reader_requires_exact_independent_selections() {
     let qualified = qualified();
     let owner = owner();
@@ -2171,9 +2171,16 @@ fn tc004_independent_state_vocabularies_reject_cross_coercion() {
     }
 }
 
-#[trace("TC-002", "FR-002-AC-1", "TC-004", "FR-004-AC-2", "IT-001")]
+#[trace(
+    "TC-002",
+    "FR-002-AC-1",
+    "TC-004",
+    "FR-004-AC-2",
+    "IT-001",
+    "NFR-002-AC-1",
+    "NFR-001-AC-5"
+)]
 #[test]
-// Trace: NFR-002-AC-1, NFR-001-AC-5
 fn tc004_batch_and_incremental_history_are_byte_identical() {
     let qualified = qualified();
     let owner = owner();
@@ -2283,9 +2290,8 @@ fn tc004_strict_reader_rejects_mutations_trailing_data_and_one_over_bytes() {
     );
 }
 
-#[trace("TC-004", "FR-004-AC-4")]
+#[trace("TC-004", "FR-004-AC-4", "NFR-001-AC-3")]
 #[test]
-// Trace: NFR-001-AC-3
 fn tc004_byte_depth_string_and_work_limits_are_exact_and_fail_closed() {
     let qualified = qualified();
     let owner = owner();
@@ -2401,9 +2407,8 @@ fn tc004_byte_depth_string_and_work_limits_are_exact_and_fail_closed() {
     );
 }
 
-#[trace("TC-004", "FR-004-AC-4")]
+#[trace("TC-004", "FR-004-AC-4", "NFR-001-AC-4")]
 #[test]
-// Trace: NFR-001-AC-4
 fn tc004_each_independent_semantic_limit_admits_exact_and_refuses_one_over() {
     let qualified = qualified();
     let owner = owner();
