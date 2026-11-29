@@ -22,7 +22,7 @@ test-support = []
 
 [dependencies]
 quire-canonical = { version = "=0.3.3", git = "https://github.com/agent-ix/quire-canonical", tag = "quire-canonical-v0.3.3", features = ["serde_json"] }
-filament-exact = { git = "https://github.com/agent-ix/filament-exact", rev = "311c0af75dca432cb9dc983ecb59c08acf1af770", features = ["json"] }
+filament-exact = { git = "https://github.com/agent-ix/filament-exact", rev = "55faa981d137831c0192d3820082eeb3cc8965fd", features = ["json"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = { version = "=1.0.151", features = ["raw_value"] }
 sha2 = "=0.10.9"
