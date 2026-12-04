@@ -6,15 +6,15 @@ status: done
 track: C
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-020
+  - target: ix://agent-ix/filament-observation/Task-020
     type: depends_on
-  - target: ix://agent-ix/quire-observation/Task-021
+  - target: ix://agent-ix/filament-observation/Task-021
     type: depends_on
-  - target: ix://agent-ix/quire-observation/NFR-003
+  - target: ix://agent-ix/filament-observation/NFR-003
     type: references
-  - target: ix://agent-ix/quire-observation/TC-012
+  - target: ix://agent-ix/filament-observation/TC-012
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-013
+  - target: ix://agent-ix/filament-observation/TC-013
     type: verifies
 ---
 # Task-022: NFR-003 — bounded-work property and static verification

@@ -7,13 +7,13 @@ resolution: superseded
 track: A
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-004
+  - target: ix://agent-ix/filament-observation/Task-004
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-003
+  - target: ix://agent-ix/filament-observation/FR-003
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-002
+  - target: ix://agent-ix/filament-observation/NFR-002
     type: references
-  - target: ix://agent-ix/quire-observation/TC-003
+  - target: ix://agent-ix/filament-observation/TC-003
     type: verifies
 ---
 # Task-003: #7 — exhaustive, self-enforcing per-axis omission sweep

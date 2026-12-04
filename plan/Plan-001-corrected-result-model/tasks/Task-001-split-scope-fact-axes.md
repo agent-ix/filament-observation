@@ -7,11 +7,11 @@ resolution: superseded
 track: A
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-007
+  - target: ix://agent-ix/filament-observation/Task-007
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-003
+  - target: ix://agent-ix/filament-observation/FR-003
     type: references
-  - target: ix://agent-ix/quire-observation/TC-003
+  - target: ix://agent-ix/filament-observation/TC-003
     type: verifies
 ---
 # Task-001: #5 — four independent scope-fact axes

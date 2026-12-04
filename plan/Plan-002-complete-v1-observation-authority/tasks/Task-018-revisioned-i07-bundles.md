@@ -6,24 +6,24 @@ status: done
 track: A
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-016
+  - target: ix://agent-ix/filament-observation/Task-016
     type: depends_on
-  - target: ix://agent-ix/quire-observation/Task-017
+  - target: ix://agent-ix/filament-observation/Task-017
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-009
+  - target: ix://agent-ix/filament-observation/FR-009
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-003
+  - target: ix://agent-ix/filament-observation/NFR-003
     type: references
-  - target: ix://agent-ix/quire-observation/TC-009
+  - target: ix://agent-ix/filament-observation/TC-009
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-012
+  - target: ix://agent-ix/filament-observation/TC-012
     type: verifies
 ---
 # Task-018: FR-009 — revisioned I07 bundles and lineage views
 
 ## Scope
 
-Create canonical `quire.observation-authority/v1` bundles plus bounded strict-read lineage
+Create canonical `filament.observation-authority/v1` bundles plus bounded strict-read lineage
 views that distinguish initial publication, exact replay, valid succession and conflict.
 
 ## Subtasks

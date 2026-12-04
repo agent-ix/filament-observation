@@ -88,17 +88,17 @@ impl Revision {
 /// A SHA-256 digest in this crate's wire spelling: `sha256:` followed by 64
 /// lowercase hexadecimal digits.
 ///
-/// `quire_canonical::Sha256Digest` exposes no public constructor from raw
+/// `filament_canonical::Sha256Digest` exposes no public constructor from raw
 /// bytes, so a digest declared on the wire cannot be reconstructed as one.
 /// This small local wrapper holds the same 32 bytes on both sides of the
 /// round trip: `from_sha256` reads them out of a freshly computed
-/// [`quire_canonical::Sha256Digest`], and `parse` reads them back out of a
+/// [`filament_canonical::Sha256Digest`], and `parse` reads them back out of a
 /// declared wire string, so the two can be compared byte-for-byte.
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 struct WireDigest([u8; 32]);
 
 impl WireDigest {
-    fn from_sha256(digest: quire_canonical::Sha256Digest) -> Self {
+    fn from_sha256(digest: filament_canonical::Sha256Digest) -> Self {
         Self(*digest.as_bytes())
     }
 
@@ -429,8 +429,8 @@ impl StaticProducerBundle {
         if let Some(object) = value.as_object_mut() {
             object.remove("digest");
         }
-        let limits = quire_canonical::Limits::new(MAX_STATIC_DOCUMENT_BYTES as u64);
-        let digest = quire_canonical::sha256(&value, limits)
+        let limits = filament_canonical::Limits::new(MAX_STATIC_DOCUMENT_BYTES as u64);
+        let digest = filament_canonical::sha256(&value, limits)
             .map_err(|error| Refusal::new(format!("bundle canonicalization failed: {error}")))?;
         Ok(ProducerDigest::canonical(
             WireDigest::from_sha256(digest).to_string(),

@@ -1,6 +1,6 @@
 ---
 id: SR-001
-title: "Base review of quire-observation campaign specification"
+title: "Base review of filament-observation campaign specification"
 type: SpecReview
 analysis: base
 scope: "spec/spec.md, spec/usecase, spec/functional, spec/non-functional, spec/integration, spec/test-cases, spec/tests.md"

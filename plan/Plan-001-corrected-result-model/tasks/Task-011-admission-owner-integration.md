@@ -6,10 +6,10 @@ status: done
 track: B
 priority: P0
 relationships:
-  - { target: ix://agent-ix/quire-observation/Task-009, type: depends_on }
-  - { target: ix://agent-ix/quire-observation/FR-001, type: references }
-  - { target: ix://agent-ix/quire-observation/NFR-001, type: references }
-  - { target: ix://agent-ix/quire-observation/TC-001, type: verifies }
+  - { target: ix://agent-ix/filament-observation/Task-009, type: depends_on }
+  - { target: ix://agent-ix/filament-observation/FR-001, type: references }
+  - { target: ix://agent-ix/filament-observation/NFR-001, type: references }
+  - { target: ix://agent-ix/filament-observation/TC-001, type: verifies }
 ---
 # Task-011: #15 — harden admission and owner identity integration
 

@@ -1,6 +1,6 @@
 ---
 id: SR-002
-title: "Code review of quire-observation Rust core and campaign evidence"
+title: "Code review of filament-observation Rust core and campaign evidence"
 type: SpecReview
 analysis: code-review
 scope: "src/, tests/, spec/"

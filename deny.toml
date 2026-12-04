@@ -7,8 +7,8 @@ allow = [
 ]
 # Keep the registry dependency allow-list permissive-only.
 exceptions = [
-    { allow = ["AGPL-3.0-or-later"], crate = "quire-canonical" },
-    { allow = ["AGPL-3.0-or-later"], crate = "quire-canonical-derive" },
+    { allow = ["AGPL-3.0-or-later"], crate = "filament-canonical" },
+    { allow = ["AGPL-3.0-or-later"], crate = "filament-canonical-derive" },
     { allow = ["AGPL-3.0-or-later"], crate = "filament-exact" },
     { allow = ["AGPL-3.0-or-later"], crate = "filament-observation" },
 ]
@@ -28,5 +28,5 @@ unknown-git = "deny"
 allow-git = [
     "https://github.com/agent-ix/filament-exact",
     "https://github.com/agent-ix/ix-trace-rs",
-    "https://github.com/agent-ix/quire-canonical",
+    "https://github.com/agent-ix/filament-canonical",
 ]

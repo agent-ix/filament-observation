@@ -6,9 +6,9 @@ status: done
 track: A
 priority: P0
 relationships:
-  - { target: ix://agent-ix/quire-observation/Task-009, type: depends_on }
-  - { target: ix://agent-ix/quire-observation/FR-004, type: references }
-  - { target: ix://agent-ix/quire-observation/TC-004, type: verifies }
+  - { target: ix://agent-ix/filament-observation/Task-009, type: depends_on }
+  - { target: ix://agent-ix/filament-observation/FR-004, type: references }
+  - { target: ix://agent-ix/filament-observation/TC-004, type: verifies }
 ---
 # Task-010: #15 — implement all observation-owner contracts
 

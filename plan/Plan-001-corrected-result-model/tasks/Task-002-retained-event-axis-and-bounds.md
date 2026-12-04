@@ -7,19 +7,19 @@ resolution: superseded
 track: A
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-001
+  - target: ix://agent-ix/filament-observation/Task-001
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-003
+  - target: ix://agent-ix/filament-observation/FR-003
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-001
+  - target: ix://agent-ix/filament-observation/NFR-001
     type: references
-  - target: ix://agent-ix/quire-observation/FR-001
+  - target: ix://agent-ix/filament-observation/FR-001
     type: references
-  - target: ix://agent-ix/quire-observation/TC-001
+  - target: ix://agent-ix/filament-observation/TC-001
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-002
+  - target: ix://agent-ix/filament-observation/TC-002
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-003
+  - target: ix://agent-ix/filament-observation/TC-003
     type: verifies
 ---
 # Task-002: #6 — retained-event axis, honest retention counts, four bound criteria

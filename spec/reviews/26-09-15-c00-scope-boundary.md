@@ -29,7 +29,7 @@ flowchart LR
   STORE[External lineage/evidence store] -->|strict-read lineage; assumed atomic CAS| QOBS
   QOBS -->|I07 guaranteed by strict readers| TL[TL evaluator]
   QOBS -->|I07 guaranteed by strict readers| PROT[Protocol evaluator]
-  QOBS -->|authority and repair lineage| INT[quire-integration]
+  QOBS -->|authority and repair lineage| INT[filament-integration]
   TL -->|opaque contribution| QOBS
   PROT -->|opaque contribution| QOBS
 ```
@@ -42,7 +42,7 @@ flowchart LR
 | FCD Producer 1.2 | constructor-private Rust capability | Guaranteed | retained admitted bundle and TC-001/TC-005 |
 | TL and Protocol | typed evaluator consumers/contributions | Guaranteed | pinned contract tests in IT-002; their semantics remain opaque |
 | Lineage persistence | atomic compare-and-swap store | Assumed | caller supplies strict-read lineage; store atomicity is not claimed by QObs |
-| quire-integration | downstream composition | Guaranteed at handoff | I07/repair integration in IT-002 and later C14 qualification |
+| filament-integration | downstream composition | Guaranteed at handoff | I07/repair integration in IT-002 and later C14 qualification |
 
 ## Responsibility Allocation
 

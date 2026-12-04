@@ -4,16 +4,16 @@ title: "Close finite-topology and anchored-boundary evidence"
 type: Task
 status: done
 relationships:
-  - target: ix://agent-ix/quire-observation/FR-006
+  - target: ix://agent-ix/filament-observation/FR-006
     type: references
-  - target: ix://agent-ix/quire-observation/TC-006
+  - target: ix://agent-ix/filament-observation/TC-006
     type: verifies
 ---
 # Task-015: Close finite-topology and anchored-boundary evidence
 
 ## Objective
 
-Close `quire-observation#13` against implemented reality: preserve arbitrary
+Close `filament-observation#13` against implemented reality: preserve arbitrary
 well-typed finite relationship topology without adding a graph evaluator, and
 prove the already implemented FR-289 boundary mapping across every admitted
 clock family and adverse boundary case.

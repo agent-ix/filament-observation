@@ -6,23 +6,23 @@ status: not_started
 track: C
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-020
+  - target: ix://agent-ix/filament-observation/Task-020
     type: depends_on
-  - target: ix://agent-ix/quire-observation/Task-021
+  - target: ix://agent-ix/filament-observation/Task-021
     type: depends_on
-  - target: ix://agent-ix/quire-observation/Task-022
+  - target: ix://agent-ix/filament-observation/Task-022
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-007
+  - target: ix://agent-ix/filament-observation/FR-007
     type: references
-  - target: ix://agent-ix/quire-observation/FR-008
+  - target: ix://agent-ix/filament-observation/FR-008
     type: references
-  - target: ix://agent-ix/quire-observation/FR-009
+  - target: ix://agent-ix/filament-observation/FR-009
     type: references
-  - target: ix://agent-ix/quire-observation/FR-010
+  - target: ix://agent-ix/filament-observation/FR-010
     type: references
-  - target: ix://agent-ix/quire-observation/FR-011
+  - target: ix://agent-ix/filament-observation/FR-011
     type: references
-  - target: ix://agent-ix/quire-observation/IT-002
+  - target: ix://agent-ix/filament-observation/IT-002
     type: verifies
 ---
 # Task-023: IT-002 — pinned consumer repair and aggregate integration
