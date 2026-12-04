@@ -1190,7 +1190,7 @@
   "digest": {
     "algorithm": "sha256",
     "domain": "filament-canonical-json-1",
-    "value": "sha256:18ac55664360042344dfd2edcf08981b3059dbac6bb0ca337cfbca47fc98774c",
+    "value": "sha256:70adb13c5452e594fbf3eecc3ad283ae8eda23aee00ff7a4bd8e70c6ff28192c",
     "version": "1"
   },
   "endpoints": [
