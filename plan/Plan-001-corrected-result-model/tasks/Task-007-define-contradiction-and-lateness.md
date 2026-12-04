@@ -7,21 +7,21 @@ resolution: superseded
 track: S
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/FR-001
+  - target: ix://agent-ix/filament-observation/FR-001
     type: references
-  - target: ix://agent-ix/quire-observation/FR-002
+  - target: ix://agent-ix/filament-observation/FR-002
     type: references
-  - target: ix://agent-ix/quire-observation/FR-003
+  - target: ix://agent-ix/filament-observation/FR-003
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-001
+  - target: ix://agent-ix/filament-observation/NFR-001
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-002
+  - target: ix://agent-ix/filament-observation/NFR-002
     type: references
-  - target: ix://agent-ix/quire-observation/TC-001
+  - target: ix://agent-ix/filament-observation/TC-001
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-002
+  - target: ix://agent-ix/filament-observation/TC-002
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-003
+  - target: ix://agent-ix/filament-observation/TC-003
     type: verifies
 ---
 # Task-007: #12 — define contradiction, lateness and outcome precedence
@@ -56,7 +56,7 @@ Settle them in the spec before any semantic code lands.
       truncation case is unavailable. Truncation is carried by the disposition; say so.
 - **Reconcile FR-003's two axis sets.** The Description still enumerates fifteen names,
       using "execution" and "truth" and omitting four axes the Behavior list names.
-- **Correct FR-001's Dependencies.** It cites `quire-spec-language` FR-015 and FR-027 for
+- **Correct FR-001's Dependencies.** It cites `filament-spec-language` FR-015 and FR-027 for
       an export neither states. Name the owning component without citing a requirement that
       does not carry the obligation.
 - **Trim FR-003's Inputs claim** that the immutable dependencies come from FR-002's

@@ -7,27 +7,27 @@ resolution: superseded
 track: D
 priority: P1
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-003
+  - target: ix://agent-ix/filament-observation/Task-003
     type: depends_on
-  - target: ix://agent-ix/quire-observation/Task-005
+  - target: ix://agent-ix/filament-observation/Task-005
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-001
+  - target: ix://agent-ix/filament-observation/FR-001
     type: references
-  - target: ix://agent-ix/quire-observation/FR-002
+  - target: ix://agent-ix/filament-observation/FR-002
     type: references
-  - target: ix://agent-ix/quire-observation/FR-003
+  - target: ix://agent-ix/filament-observation/FR-003
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-001
+  - target: ix://agent-ix/filament-observation/NFR-001
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-002
+  - target: ix://agent-ix/filament-observation/NFR-002
     type: references
-  - target: ix://agent-ix/quire-observation/TC-001
+  - target: ix://agent-ix/filament-observation/TC-001
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-002
+  - target: ix://agent-ix/filament-observation/TC-002
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-003
+  - target: ix://agent-ix/filament-observation/TC-003
     type: verifies
-  - target: ix://agent-ix/quire-observation/IT-001
+  - target: ix://agent-ix/filament-observation/IT-001
     type: verifies
 ---
 # Task-006: #10 — correct the coverage record and run the authoritative audit

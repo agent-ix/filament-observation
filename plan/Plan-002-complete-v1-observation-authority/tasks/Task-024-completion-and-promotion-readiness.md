@@ -6,35 +6,35 @@ status: not_started
 track: Gate
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-023
+  - target: ix://agent-ix/filament-observation/Task-023
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-007
+  - target: ix://agent-ix/filament-observation/FR-007
     type: references
-  - target: ix://agent-ix/quire-observation/FR-008
+  - target: ix://agent-ix/filament-observation/FR-008
     type: references
-  - target: ix://agent-ix/quire-observation/FR-009
+  - target: ix://agent-ix/filament-observation/FR-009
     type: references
-  - target: ix://agent-ix/quire-observation/FR-010
+  - target: ix://agent-ix/filament-observation/FR-010
     type: references
-  - target: ix://agent-ix/quire-observation/FR-011
+  - target: ix://agent-ix/filament-observation/FR-011
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-003
+  - target: ix://agent-ix/filament-observation/NFR-003
     type: references
-  - target: ix://agent-ix/quire-observation/TC-007
+  - target: ix://agent-ix/filament-observation/TC-007
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-008
+  - target: ix://agent-ix/filament-observation/TC-008
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-009
+  - target: ix://agent-ix/filament-observation/TC-009
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-010
+  - target: ix://agent-ix/filament-observation/TC-010
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-011
+  - target: ix://agent-ix/filament-observation/TC-011
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-012
+  - target: ix://agent-ix/filament-observation/TC-012
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-013
+  - target: ix://agent-ix/filament-observation/TC-013
     type: verifies
-  - target: ix://agent-ix/quire-observation/IT-002
+  - target: ix://agent-ix/filament-observation/IT-002
     type: verifies
 ---
 # Task-024: C00 — completion and promotion readiness

@@ -6,15 +6,15 @@ status: done
 track: A
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-016
+  - target: ix://agent-ix/filament-observation/Task-016
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-008
+  - target: ix://agent-ix/filament-observation/FR-008
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-003
+  - target: ix://agent-ix/filament-observation/NFR-003
     type: references
-  - target: ix://agent-ix/quire-observation/TC-008
+  - target: ix://agent-ix/filament-observation/TC-008
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-012
+  - target: ix://agent-ix/filament-observation/TC-012
     type: verifies
 ---
 # Task-017: FR-008 — activation and independent scope authority

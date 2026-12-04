@@ -22,7 +22,7 @@ description: "Chronological log of changes to the Plan-001 bundle."
   replay/result-handoff task shapes (Tasks 001–007) are explicitly superseded and closed;
   Tasks 008–013 govern the implemented admission plus nine observation-owner contracts,
   complete strict-reader integration, all-seven spec review, code/Rust/gap review, and
-  promotion of `quire-observation#15`.
+  promotion of `filament-observation#15`.
 * **2026-09-13** — Completed Tasks 008–013 after implementing the owner boundary and
   resolving specification, Rust API, traceability, resource-bound, and dependency-policy
   findings. The plan now ends at independently auditable promotion readiness; gap analysis,

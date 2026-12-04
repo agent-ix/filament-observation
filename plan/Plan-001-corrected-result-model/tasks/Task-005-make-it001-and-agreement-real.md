@@ -7,13 +7,13 @@ resolution: superseded
 track: B
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/FR-002
+  - target: ix://agent-ix/filament-observation/FR-002
     type: references
-  - target: ix://agent-ix/quire-observation/FR-003
+  - target: ix://agent-ix/filament-observation/FR-003
     type: references
-  - target: ix://agent-ix/quire-observation/IT-001
+  - target: ix://agent-ix/filament-observation/IT-001
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-002
+  - target: ix://agent-ix/filament-observation/TC-002
     type: verifies
 ---
 # Task-005: #9 — make IT-001 and the batch/incremental agreement real

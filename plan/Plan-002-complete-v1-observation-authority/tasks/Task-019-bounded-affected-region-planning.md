@@ -6,15 +6,15 @@ status: done
 track: A
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-018
+  - target: ix://agent-ix/filament-observation/Task-018
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-010
+  - target: ix://agent-ix/filament-observation/FR-010
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-003
+  - target: ix://agent-ix/filament-observation/NFR-003
     type: references
-  - target: ix://agent-ix/quire-observation/TC-010
+  - target: ix://agent-ix/filament-observation/TC-010
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-012
+  - target: ix://agent-ix/filament-observation/TC-012
     type: verifies
 ---
 # Task-019: FR-010 — bounded affected-region planning

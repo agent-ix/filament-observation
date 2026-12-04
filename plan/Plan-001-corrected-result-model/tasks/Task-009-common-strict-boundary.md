@@ -6,11 +6,11 @@ status: done
 track: A
 priority: P0
 relationships:
-  - { target: ix://agent-ix/quire-observation/Task-008, type: depends_on }
-  - { target: ix://agent-ix/quire-observation/FR-004, type: references }
-  - { target: ix://agent-ix/quire-observation/NFR-001, type: references }
-  - { target: ix://agent-ix/quire-observation/NFR-002, type: references }
-  - { target: ix://agent-ix/quire-observation/TC-004, type: verifies }
+  - { target: ix://agent-ix/filament-observation/Task-008, type: depends_on }
+  - { target: ix://agent-ix/filament-observation/FR-004, type: references }
+  - { target: ix://agent-ix/filament-observation/NFR-001, type: references }
+  - { target: ix://agent-ix/filament-observation/NFR-002, type: references }
+  - { target: ix://agent-ix/filament-observation/TC-004, type: verifies }
 ---
 # Task-009: #15 — implement the common strict owner boundary
 

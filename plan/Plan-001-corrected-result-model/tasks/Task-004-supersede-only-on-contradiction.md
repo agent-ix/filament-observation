@@ -7,13 +7,13 @@ resolution: superseded
 track: A
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-002
+  - target: ix://agent-ix/filament-observation/Task-002
     type: depends_on
-  - target: ix://agent-ix/quire-observation/Task-007
+  - target: ix://agent-ix/filament-observation/Task-007
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-002
+  - target: ix://agent-ix/filament-observation/FR-002
     type: references
-  - target: ix://agent-ix/quire-observation/TC-002
+  - target: ix://agent-ix/filament-observation/TC-002
     type: verifies
 ---
 # Task-004: #8 — supersede only on a contradicting late record; typed ambiguous order
@@ -61,7 +61,7 @@ profile.
 
 ## Notes
 
-- The wrong behavior matters downstream: `quire-protocol#12` would invalidate a still-valid
+- The wrong behavior matters downstream: `filament-protocol#12` would invalidate a still-valid
   immutable result on the strength of a late record that agrees with it.
 - `prior_result_identity` is an unvalidated bare identity with nothing tying it to the same
   rule, scope, deadline or cutoff. The differential predicate needs nothing from it, which is

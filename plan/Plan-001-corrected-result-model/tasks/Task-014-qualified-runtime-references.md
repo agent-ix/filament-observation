@@ -4,9 +4,9 @@ title: "Adopt FCD-qualified runtime references"
 type: Task
 status: done
 relationships:
-  - target: ix://agent-ix/quire-observation/FR-005
+  - target: ix://agent-ix/filament-observation/FR-005
     type: references
-  - target: ix://agent-ix/quire-observation/TC-005
+  - target: ix://agent-ix/filament-observation/TC-005
     type: verifies
 ---
 # Task-014: Adopt FCD-qualified runtime references
@@ -29,7 +29,7 @@ without adding transport, protocol-evaluation or temporal responsibilities.
    authority-qualified replacements as v2.
 5. Add TC-005 mutation, replay, ordering, distinction and boundary tests.
 6. Run `/rust-review` and `/gap-analysis`, remediate every finding, then merge
-   the one PR closing `quire-observation#18` and update all live trackers.
+   the one PR closing `filament-observation#18` and update all live trackers.
 
 ## Boundaries
 
@@ -37,7 +37,7 @@ without adding transport, protocol-evaluation or temporal responsibilities.
   admitted static-bundle capability.
 - No protocol verdict, TL implementation, temporal evaluator, heuristic
   correlation or ambient lookup is introduced.
-- `quire-observation#13` retains finite topology/window follow-on scope.
+- `filament-observation#13` retains finite topology/window follow-on scope.
 
 ## Evidence
 

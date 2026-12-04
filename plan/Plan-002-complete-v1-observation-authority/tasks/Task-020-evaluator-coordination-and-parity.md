@@ -6,11 +6,11 @@ status: done
 track: A
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-019
+  - target: ix://agent-ix/filament-observation/Task-019
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-010
+  - target: ix://agent-ix/filament-observation/FR-010
     type: references
-  - target: ix://agent-ix/quire-observation/TC-010
+  - target: ix://agent-ix/filament-observation/TC-010
     type: verifies
 ---
 # Task-020: FR-010 — evaluator coordination and replay parity

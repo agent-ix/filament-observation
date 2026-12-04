@@ -1,24 +1,24 @@
 ---
 id: Plan-001
-title: "quire-observation — complete observation-owner contracts"
+title: "filament-observation — complete observation-owner contracts"
 type: Plan
 status: complete
 relationships:
-  - target: ix://agent-ix/quire-observation/FR-001
+  - target: ix://agent-ix/filament-observation/FR-001
     type: references
-  - target: ix://agent-ix/quire-observation/FR-002
+  - target: ix://agent-ix/filament-observation/FR-002
     type: references
-  - target: ix://agent-ix/quire-observation/FR-003
+  - target: ix://agent-ix/filament-observation/FR-003
     type: references
-  - target: ix://agent-ix/quire-observation/FR-004
+  - target: ix://agent-ix/filament-observation/FR-004
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-001
+  - target: ix://agent-ix/filament-observation/NFR-001
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-002
+  - target: ix://agent-ix/filament-observation/NFR-002
     type: references
-  - target: ix://agent-ix/quire-observation/FR-005
+  - target: ix://agent-ix/filament-observation/FR-005
     type: references
-  - target: ix://agent-ix/quire-observation/FR-006
+  - target: ix://agent-ix/filament-observation/FR-006
     type: references
 ---
 # Implementation Plan: complete observation-owner contracts
@@ -26,9 +26,9 @@ relationships:
 The accepted ecosystem ownership correction replaced the former replay/result-handoff
 model with a transport-independent observation-owner boundary. This living plan preserves
 Tasks 001–007 as explicitly superseded history and governs the replacement implementation
-tracked by `quire-observation#15` in Tasks 008–013. Task 014 now adopts the
-accepted FR-287/FR-262 runtime-reference boundary under `quire-observation#18`.
-Task 015 closes the remaining `quire-observation#13` topology and boundary
+tracked by `filament-observation#15` in Tasks 008–013. Task 014 now adopts the
+accepted FR-287/FR-262 runtime-reference boundary under `filament-observation#18`.
+Task 015 closes the remaining `filament-observation#13` topology and boundary
 evidence without adding an evaluator.
 
 ## Requirements Summary

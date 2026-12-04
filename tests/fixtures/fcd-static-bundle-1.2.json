@@ -240,17 +240,17 @@
         "version": "1"
       },
       {
-        "domain": "quire-native-bytes-1",
+        "domain": "filament-native-bytes-1",
         "version": "1"
       }
     ],
     "lossPolicy": "ix://agent-ix/commerce/loss-policy/refuse",
     "mappingTargets": [
-      "ix://agent-ix/quire/profile/order-assessment-1-2"
+      "ix://agent-ix/filament/profile/order-assessment-1-2"
     ],
     "modelAuthority": "ix://agent-ix/commerce/model-authority/primary",
     "profileIdentities": [
-      "ix://agent-ix/quire/profile/order-assessment-1-2"
+      "ix://agent-ix/filament/profile/order-assessment-1-2"
     ],
     "resourceLimits": {
       "declaredBounds": {
@@ -264,7 +264,7 @@
     },
     "revisionNamespaces": [
       "filament-core-data/producer-object-revision-1",
-      "quire-native/definition-revision-1"
+      "filament-native/definition-revision-1"
     ],
     "trustedReferences": [
       "ix://agent-ix/commerce/trust/model-registry"
@@ -272,7 +272,7 @@
   },
   "correspondences": [
     {
-      "bindingRelationIdentity": "ix://agent-ix/commerce/binding/order-model-to-quire-artifact",
+      "bindingRelationIdentity": "ix://agent-ix/commerce/binding/order-model-to-filament-artifact",
       "configurationIdentity": "ix://agent-ix/commerce/config/evaluation-default",
       "exports": [
         {
@@ -1036,42 +1036,42 @@
         }
       ],
       "native": {
-        "identity": "ix://agent-ix/quire/artifact/order-assessment-1-2",
+        "identity": "ix://agent-ix/filament/artifact/order-assessment-1-2",
         "rawByteDigest": {
           "algorithm": "sha256",
-          "domain": "quire-native-bytes-1",
+          "domain": "filament-native-bytes-1",
           "value": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
           "version": "1"
         },
         "revision": {
-          "namespace": "quire-native/definition-revision-1",
+          "namespace": "filament-native/definition-revision-1",
           "value": "1.2.0"
         }
       },
       "nativeDefinitionClosure": [
         {
-          "identity": "ix://agent-ix/quire/definition/core-assessment-1-2",
+          "identity": "ix://agent-ix/filament/definition/core-assessment-1-2",
           "rawByteDigest": {
             "algorithm": "sha256",
-            "domain": "quire-native-bytes-1",
+            "domain": "filament-native-bytes-1",
             "value": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
             "version": "1"
           },
           "revision": {
-            "namespace": "quire-native/definition-revision-1",
+            "namespace": "filament-native/definition-revision-1",
             "value": "1.2.0"
           }
         },
         {
-          "identity": "ix://agent-ix/quire/definition/order-assessment-1-2",
+          "identity": "ix://agent-ix/filament/definition/order-assessment-1-2",
           "rawByteDigest": {
             "algorithm": "sha256",
-            "domain": "quire-native-bytes-1",
+            "domain": "filament-native-bytes-1",
             "value": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
             "version": "1"
           },
           "revision": {
-            "namespace": "quire-native/definition-revision-1",
+            "namespace": "filament-native/definition-revision-1",
             "value": "1.2.0"
           }
         }
@@ -1092,12 +1092,12 @@
         }
       },
       "requiredNativeDefinitionIdentities": [
-        "ix://agent-ix/quire/definition/core-assessment-1-2",
-        "ix://agent-ix/quire/definition/order-assessment-1-2"
+        "ix://agent-ix/filament/definition/core-assessment-1-2",
+        "ix://agent-ix/filament/definition/order-assessment-1-2"
       ]
     },
     {
-      "bindingRelationIdentity": "ix://agent-ix/commerce/binding/order-profile-to-quire-artifact",
+      "bindingRelationIdentity": "ix://agent-ix/commerce/binding/order-profile-to-filament-artifact",
       "configurationIdentity": "ix://agent-ix/commerce/config/evaluation-default",
       "exports": [
         {
@@ -1136,33 +1136,33 @@
               "start": 320
             }
           },
-          "producerObjectIdentity": "ix://agent-ix/quire/profile/order-assessment-1-2"
+          "producerObjectIdentity": "ix://agent-ix/filament/profile/order-assessment-1-2"
         }
       ],
       "native": {
-        "identity": "ix://agent-ix/quire/artifact/order-profile-1-2",
+        "identity": "ix://agent-ix/filament/artifact/order-profile-1-2",
         "rawByteDigest": {
           "algorithm": "sha256",
-          "domain": "quire-native-bytes-1",
+          "domain": "filament-native-bytes-1",
           "value": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
           "version": "1"
         },
         "revision": {
-          "namespace": "quire-native/definition-revision-1",
+          "namespace": "filament-native/definition-revision-1",
           "value": "1.2.0"
         }
       },
       "nativeDefinitionClosure": [
         {
-          "identity": "ix://agent-ix/quire/definition/core-assessment-1-2",
+          "identity": "ix://agent-ix/filament/definition/core-assessment-1-2",
           "rawByteDigest": {
             "algorithm": "sha256",
-            "domain": "quire-native-bytes-1",
+            "domain": "filament-native-bytes-1",
             "value": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
             "version": "1"
           },
           "revision": {
-            "namespace": "quire-native/definition-revision-1",
+            "namespace": "filament-native/definition-revision-1",
             "value": "1.2.0"
           }
         }
@@ -1175,7 +1175,7 @@
           "value": "sha256:831daba180268128c8fb19835ccd14c0b682a8c5e9bbae366c71a6231356cce7",
           "version": "1"
         },
-        "identity": "ix://agent-ix/quire/profile/order-assessment-1-2",
+        "identity": "ix://agent-ix/filament/profile/order-assessment-1-2",
         "objectKind": "profile",
         "revision": {
           "namespace": "filament-core-data/producer-object-revision-1",
@@ -1183,7 +1183,7 @@
         }
       },
       "requiredNativeDefinitionIdentities": [
-        "ix://agent-ix/quire/definition/core-assessment-1-2"
+        "ix://agent-ix/filament/definition/core-assessment-1-2"
       ]
     }
   ],
@@ -1727,7 +1727,7 @@
       "value": "sha256:831daba180268128c8fb19835ccd14c0b682a8c5e9bbae366c71a6231356cce7",
       "version": "1"
     },
-    "profileIdentity": "ix://agent-ix/quire/profile/order-assessment-1-2",
+    "profileIdentity": "ix://agent-ix/filament/profile/order-assessment-1-2",
     "profileRevision": {
       "namespace": "filament-core-data/producer-object-revision-1",
       "value": "1.2.0"
@@ -1748,7 +1748,7 @@
       "ownership": {
         "configurationIdentity": "ix://agent-ix/commerce/config/evaluation-default",
         "modelIdentity": "ix://agent-ix/commerce/model/order-1-2",
-        "profileIdentity": "ix://agent-ix/quire/profile/order-assessment-1-2"
+        "profileIdentity": "ix://agent-ix/filament/profile/order-assessment-1-2"
       },
       "relationshipIdentity": "ix://agent-ix/commerce/relationship/Order-paymentAttempt",
       "relationshipName": "paymentAttempt",
@@ -1800,7 +1800,7 @@
       "ownership": {
         "configurationIdentity": "ix://agent-ix/commerce/config/evaluation-default",
         "modelIdentity": "ix://agent-ix/commerce/model/order-1-2",
-        "profileIdentity": "ix://agent-ix/quire/profile/order-assessment-1-2"
+        "profileIdentity": "ix://agent-ix/filament/profile/order-assessment-1-2"
       },
       "relationshipIdentity": "ix://agent-ix/commerce/relationship/Order-refund",
       "relationshipName": "refund",
@@ -1852,7 +1852,7 @@
       "ownership": {
         "configurationIdentity": "ix://agent-ix/commerce/config/evaluation-default",
         "modelIdentity": "ix://agent-ix/commerce/model/order-1-2",
-        "profileIdentity": "ix://agent-ix/quire/profile/order-assessment-1-2"
+        "profileIdentity": "ix://agent-ix/filament/profile/order-assessment-1-2"
       },
       "relationshipIdentity": "ix://agent-ix/commerce/relationship/Order-shipment",
       "relationshipName": "shipment",
@@ -1904,7 +1904,7 @@
       "ownership": {
         "configurationIdentity": "ix://agent-ix/commerce/config/evaluation-default",
         "modelIdentity": "ix://agent-ix/commerce/model/order-1-2",
-        "profileIdentity": "ix://agent-ix/quire/profile/order-assessment-1-2"
+        "profileIdentity": "ix://agent-ix/filament/profile/order-assessment-1-2"
       },
       "relationshipIdentity": "ix://agent-ix/commerce/relationship/Order-successor",
       "relationshipName": "successor",
@@ -1960,7 +1960,7 @@
           }
         },
         "native": {
-          "identity": "ix://agent-ix/quire/source/order-declarations",
+          "identity": "ix://agent-ix/filament/source/order-declarations",
           "revision": "editable-draft-7"
         },
         "path": "models/orders.tsp",
@@ -1989,7 +1989,7 @@
           }
         },
         "native": {
-          "identity": "ix://agent-ix/quire/source/payment-attempt-declarations",
+          "identity": "ix://agent-ix/filament/source/payment-attempt-declarations",
           "revision": "editable-draft-1"
         },
         "path": "models/payment-attempts.tsp",
@@ -2018,7 +2018,7 @@
           }
         },
         "native": {
-          "identity": "ix://agent-ix/quire/source/refund-declarations",
+          "identity": "ix://agent-ix/filament/source/refund-declarations",
           "revision": "editable-draft-1"
         },
         "path": "models/refunds.tsp",
@@ -2047,7 +2047,7 @@
           }
         },
         "native": {
-          "identity": "ix://agent-ix/quire/source/shipment-declarations",
+          "identity": "ix://agent-ix/filament/source/shipment-declarations",
           "revision": "editable-draft-3"
         },
         "path": "models/shipments.tsp",
@@ -2081,6 +2081,6 @@
       "value": "sha256:831daba180268128c8fb19835ccd14c0b682a8c5e9bbae366c71a6231356cce7",
       "version": "1"
     },
-    "profileIdentity": "ix://agent-ix/quire/profile/order-assessment-1-2"
+    "profileIdentity": "ix://agent-ix/filament/profile/order-assessment-1-2"
   }
 }

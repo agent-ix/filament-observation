@@ -22,7 +22,7 @@ consumer-internal property this library cannot observe.
 
 | ID | Severity | Summary | Refs |
 | --- | --- | --- | --- |
-| FND-001 | medium | FR-001 declines membership/closure canonicalization ("a canonicalization this library does not own") without allocating it: no owning component, no named contract, and no entry in the Dependencies section, so the responsibility is unallocated rather than delegated. The owner should be named as `quire-spec-language`, which owns semantic package compilation and exports the `native-linked-package/1` artifact with its canonical digest; `quire-protocol`'s RFC 8785 canonicalization governs protocol result identity, not population membership or closure, and is the wrong owner. | FR-001 Behavior, FR-001 Dependencies; spec.md:37-39, spec.md References; agent-ix/quire-spec-language FR-015, FR-027; agent-ix/quire-protocol spec.md:48, FR-006 |
+| FND-001 | medium | FR-001 declines membership/closure canonicalization ("a canonicalization this library does not own") without allocating it: no owning component, no named contract, and no entry in the Dependencies section, so the responsibility is unallocated rather than delegated. The owner should be named as `filament-spec-language`, which owns semantic package compilation and exports the `native-linked-package/1` artifact with its canonical digest; `filament-protocol`'s RFC 8785 canonicalization governs protocol result identity, not population membership or closure, and is the wrong owner. | FR-001 Behavior, FR-001 Dependencies; spec.md:37-39, spec.md References; agent-ix/filament-spec-language FR-015, FR-027; agent-ix/filament-protocol spec.md:48, FR-006 |
 | FND-002 | low | The retained-not-verified digest boundary is stated only inside FR-001. spec.md In Scope still reads "Digest-bound package and producer selections" with no statement that the selected digests are trusted unverified, and Out of Scope does not list digest canonicalization, so the master boundary and the requirement disagree on where the boundary runs. | spec.md:28-45; FR-001 Behavior |
 | FND-003 | medium | FR-003's "A single capability SHALL NOT stand for two facts a consumer can represent independently" makes an in-scope obligation conditional on the consumer's internal representational ability, which this library cannot observe, test, or verify — downstream consumers are explicitly out of scope. Restate it as a constraint on the capability record this library accepts: one independently settable capability and one typed loss per declared axis. | FR-003 Behavior; FR-003 Dependencies; spec.md:44 |
 | FND-004 | medium | The seventeen-axis list itself stays inside the boundary — every axis is a fact the library's own result already carries — but the new `retained events` axis is not allocated at the input boundary: FR-003 Inputs still names only the typed disposition, its immutable selection dependencies, and the consumer mapping, so the axis enters the handoff from FR-002's replay result with no declared input. | FR-003 Description, Inputs, Behavior; FR-002 Outputs |
@@ -56,9 +56,9 @@ is consistent with spec.md:28-45 on all three documents.
 
 | Requirement | Owning Component | Class |
 |---|---|---|
-| FR-001 (admission, digest retention) | quire-observation admission | core |
-| FR-002 (replay, incremental, ambiguous order) | quire-observation replay | core |
-| FR-003 (result handoff, capability axes) | quire-observation handoff | core |
-| NFR-001 (retained state bounds) | quire-observation admission and replay | infrastructure |
-| NFR-002 (reproducible outcomes) | quire-observation replay and handoff | cross-cutting |
-| Membership/closure canonicalization | quire-spec-language (proposed, FND-001) | core, external |
+| FR-001 (admission, digest retention) | filament-observation admission | core |
+| FR-002 (replay, incremental, ambiguous order) | filament-observation replay | core |
+| FR-003 (result handoff, capability axes) | filament-observation handoff | core |
+| NFR-001 (retained state bounds) | filament-observation admission and replay | infrastructure |
+| NFR-002 (reproducible outcomes) | filament-observation replay and handoff | cross-cutting |
+| Membership/closure canonicalization | filament-spec-language (proposed, FND-001) | core, external |

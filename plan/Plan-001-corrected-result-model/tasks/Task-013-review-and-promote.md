@@ -6,18 +6,18 @@ status: done
 track: Gate
 priority: P0
 relationships:
-  - { target: ix://agent-ix/quire-observation/Task-012, type: depends_on }
-  - { target: ix://agent-ix/quire-observation/FR-001, type: references }
-  - { target: ix://agent-ix/quire-observation/FR-002, type: references }
-  - { target: ix://agent-ix/quire-observation/FR-003, type: references }
-  - { target: ix://agent-ix/quire-observation/FR-004, type: references }
-  - { target: ix://agent-ix/quire-observation/NFR-001, type: references }
-  - { target: ix://agent-ix/quire-observation/NFR-002, type: references }
-  - { target: ix://agent-ix/quire-observation/TC-001, type: verifies }
-  - { target: ix://agent-ix/quire-observation/TC-002, type: verifies }
-  - { target: ix://agent-ix/quire-observation/TC-003, type: verifies }
-  - { target: ix://agent-ix/quire-observation/TC-004, type: verifies }
-  - { target: ix://agent-ix/quire-observation/IT-001, type: verifies }
+  - { target: ix://agent-ix/filament-observation/Task-012, type: depends_on }
+  - { target: ix://agent-ix/filament-observation/FR-001, type: references }
+  - { target: ix://agent-ix/filament-observation/FR-002, type: references }
+  - { target: ix://agent-ix/filament-observation/FR-003, type: references }
+  - { target: ix://agent-ix/filament-observation/FR-004, type: references }
+  - { target: ix://agent-ix/filament-observation/NFR-001, type: references }
+  - { target: ix://agent-ix/filament-observation/NFR-002, type: references }
+  - { target: ix://agent-ix/filament-observation/TC-001, type: verifies }
+  - { target: ix://agent-ix/filament-observation/TC-002, type: verifies }
+  - { target: ix://agent-ix/filament-observation/TC-003, type: verifies }
+  - { target: ix://agent-ix/filament-observation/TC-004, type: verifies }
+  - { target: ix://agent-ix/filament-observation/IT-001, type: verifies }
 ---
 # Task-013: #15 — review, remediate, and establish promotion readiness
 
@@ -41,4 +41,4 @@ finding, and run all local quality gates to establish a promotion-ready implemen
 ## Notes
 
 - The independent gap-analysis gate runs against this completed plan. PR promotion and
-  tracker closure follow that PASS and remain recorded by `quire-observation#15` itself.
+  tracker closure follow that PASS and remain recorded by `filament-observation#15` itself.

@@ -6,21 +6,21 @@ status: done
 track: B
 priority: P0
 relationships:
-  - target: ix://agent-ix/quire-observation/Task-017
+  - target: ix://agent-ix/filament-observation/Task-017
     type: depends_on
-  - target: ix://agent-ix/quire-observation/Task-018
+  - target: ix://agent-ix/filament-observation/Task-018
     type: depends_on
-  - target: ix://agent-ix/quire-observation/FR-011
+  - target: ix://agent-ix/filament-observation/FR-011
     type: references
-  - target: ix://agent-ix/quire-observation/FR-009
+  - target: ix://agent-ix/filament-observation/FR-009
     type: references
-  - target: ix://agent-ix/quire-observation/NFR-003
+  - target: ix://agent-ix/filament-observation/NFR-003
     type: references
-  - target: ix://agent-ix/quire-observation/TC-011
+  - target: ix://agent-ix/filament-observation/TC-011
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-009
+  - target: ix://agent-ix/filament-observation/TC-009
     type: verifies
-  - target: ix://agent-ix/quire-observation/TC-012
+  - target: ix://agent-ix/filament-observation/TC-012
     type: verifies
 ---
 # Task-021: FR-011 — closed-population filter, count and sum
