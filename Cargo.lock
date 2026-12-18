@@ -206,7 +206,7 @@ dependencies = [
 [[package]]
 name = "filament-exact"
 version = "0.3.1"
-source = "git+https://github.com/agent-ix/filament-exact?rev=4b4366ab#4b4366ab762ecc1de30d57779da6e8f6d2d205d9"
+source = "git+https://github.com/agent-ix/filament-exact?rev=70b522ffb7950198c274615cd83fe2a1c34f9071#70b522ffb7950198c274615cd83fe2a1c34f9071"
 dependencies = [
  "allocator-api2",
  "arrayvec",
