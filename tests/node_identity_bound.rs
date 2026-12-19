@@ -8,12 +8,15 @@ use filament_exact::{NodeKey, PathSegment};
 use filament_observation::authority::{progress::NodeIdentity, ErrorCode, Limits};
 use ix_trace_rs::trace;
 
+mod support;
+use support::node_key;
+
 /// Each level names the previous level twice, so the canonical text doubles
 /// per level while the key shares its storage and stays small.
 fn doubling_key(levels: usize) -> NodeKey {
-    let mut key = NodeKey::new("Leaf", vec![PathSegment::Text("x".to_owned())], 0).expect("leaf");
+    let mut key = node_key("Leaf", vec![PathSegment::Text("x".to_owned())], 0).expect("leaf");
     for _ in 0..levels {
-        key = NodeKey::new(
+        key = node_key(
             "Level",
             vec![PathSegment::Node(key.clone()), PathSegment::Node(key)],
             0,
@@ -36,7 +39,7 @@ fn over_limit_key_is_refused_before_its_canonical_text_is_built() {
 #[test]
 #[trace("TC-004", "FR-004-AC-4")]
 fn key_at_the_exact_limit_is_admitted_and_one_under_is_refused() {
-    let key = NodeKey::new("Checkout", vec![PathSegment::Text("a\"b".to_owned())], 7).expect("key");
+    let key = node_key("Checkout", vec![PathSegment::Text("a\"b".to_owned())], 7).expect("key");
     let text = r#"{"ordinal":7,"package":"Checkout","path":["a\"b"]}"#;
     let mut limits = Limits::owner_max();
     let encoded = serde_json::to_string(text).expect("JSON string").len() - 2;
@@ -54,8 +57,7 @@ fn key_at_the_exact_limit_is_admitted_and_one_under_is_refused() {
 #[test]
 #[trace("TC-004", "FR-004-AC-4")]
 fn key_without_escapes_is_admitted_at_the_exact_output_bound() {
-    let key =
-        NodeKey::new("Checkout", vec![PathSegment::Text("model".to_owned())], 7).expect("key");
+    let key = node_key("Checkout", vec![PathSegment::Text("model".to_owned())], 7).expect("key");
     let text = r#"{"ordinal":7,"package":"Checkout","path":["model"]}"#;
     let mut limits = Limits::owner_max();
     limits.max_output_bytes = text.len();
@@ -67,4 +69,25 @@ fn key_without_escapes_is_admitted_at_the_exact_output_bound() {
         NodeIdentity::from_key(key, limits).unwrap_err().code(),
         ErrorCode::ResourceIncomplete
     );
+}
+
+#[test]
+#[trace("TC-004", "FR-004-AC-4")]
+fn exact_fit_text_is_admitted_under_tight_document_limits() {
+    for levels in 0..=6 {
+        let key = doubling_key(levels);
+        let text = NodeIdentity::from_key(key.clone(), Limits::owner_max())
+            .expect("owner maximum")
+            .as_str()
+            .to_owned();
+        let mut limits = Limits::owner_max();
+        let encoded = serde_json::to_string(&text).expect("JSON string").len() - 2;
+        limits.max_string_bytes = encoded;
+        limits.max_input_bytes = encoded;
+        limits.max_output_bytes = text.len();
+        let from_key = NodeIdentity::from_key(key, limits).expect("exact fit from key");
+        assert_eq!(from_key.as_str(), text);
+        let from_text = NodeIdentity::from_text(&text, limits).expect("exact fit from text");
+        assert_eq!(from_text.as_str(), text);
+    }
 }
