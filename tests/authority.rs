@@ -1183,7 +1183,7 @@ fn replace_once(bytes: &[u8], from: &[u8], to: &[u8]) -> Vec<u8> {
 }
 
 fn association_node(label: &str) -> authority::progress::NodeIdentity {
-    let key = NodeKey::new("Checkout", vec![PathSegment::Text(label.to_owned())], 0)
+    let key = node_key("Checkout", vec![PathSegment::Text(label.to_owned())], 0)
         .expect("real structural NodeKey");
     authority::progress::NodeIdentity::from_key(key, Limits::owner_max())
         .expect("bounded structural node")
@@ -1195,7 +1195,7 @@ fn progress_association_row() -> authority::progress::AssociationRow {
         model_node: association_node("model"),
         claim: authority::progress::ClaimOccurrence::new(
             association_node("clause"),
-            &Origin::new(Role::new("claim"), 2),
+            &claim_origin("claim", 2),
         ),
         source: authority::progress::TimeSource::Tick {
             operation: "tick".to_owned(),
@@ -1304,7 +1304,7 @@ fn tc004_progress_association_is_canonical_and_bound_to_admitted_context() {
     assert_eq!(association.rows()[0].claim.ordinal(), 2);
     assert_eq!(
         association.rows()[0].claim.occurrence(),
-        &Origin::new(Role::new("claim"), 2)
+        &claim_origin("claim", 2)
     );
     assert_eq!(
         association.rows()[0].claim.clause_node().as_str(),
@@ -1398,7 +1398,7 @@ fn tc004_progress_association_is_canonical_and_bound_to_admitted_context() {
     let mut wrong_claim = progress_association_row();
     wrong_claim.claim = authority::progress::ClaimOccurrence::new(
         association_node("foreign-clause"),
-        &Origin::new(Role::new("claim"), 2),
+        &claim_origin("claim", 2),
     );
     let wrong_selection = base.clone().with_association(vec![wrong_claim]);
     assert_eq!(
@@ -1450,7 +1450,7 @@ fn tc004_progress_association_is_canonical_and_bound_to_admitted_context() {
     let mut invalid_claim = progress_association_row();
     invalid_claim.claim = authority::progress::ClaimOccurrence::new(
         association_node("clause"),
-        &Origin::new(Role::new(""), 2),
+        &claim_origin("", 2),
     );
     let selected = base.clone().with_association(vec![invalid_claim]);
     assert_eq!(
@@ -9554,4 +9554,45 @@ fn tc009_component_replacement_and_lineage_bounds_fail_closed() {
         authority::ErrorCode::ResourceIncomplete
     );
     assert_eq!(replay_under_lower_current_limit.usage().lineage_children, 1);
+}
+
+/// Builds a key under limits no test input approaches.
+fn node_key(
+    package: &str,
+    path: Vec<PathSegment>,
+    ordinal: u64,
+) -> Result<NodeKey, filament_exact::Stop> {
+    let max = u64::from(u32::MAX);
+    let limits = filament_exact::ValueLimits {
+        integer_bits: max,
+        decimal_digits: max,
+        scale_expansion: max,
+        text_input_bytes: max,
+        text_scalars: max,
+        normalized_scalars: max,
+        unit_edges: max,
+        value_occurrences: max,
+    };
+    let bounds = filament_exact::Bounds::new(limits, filament_exact::Cancel::new());
+    let storage = filament_exact::StorageBudget::new(filament_exact::StorageClass::Workspace, max);
+    NodeKey::construct(package.to_owned(), path, ordinal, &bounds, &storage)
+}
+
+/// Builds an occurrence key under limits no test input approaches.
+fn claim_origin(role: &str, ordinal: u64) -> Origin {
+    let max = u64::from(u32::MAX);
+    let limits = filament_exact::ValueLimits {
+        integer_bits: max,
+        decimal_digits: max,
+        scale_expansion: max,
+        text_input_bytes: max,
+        text_scalars: max,
+        normalized_scalars: max,
+        unit_edges: max,
+        value_occurrences: max,
+    };
+    let bounds = filament_exact::Bounds::new(limits, filament_exact::Cancel::new());
+    let storage = filament_exact::StorageBudget::new(filament_exact::StorageClass::Workspace, max);
+    let role = Role::construct(role.to_owned(), &bounds, &storage).expect("role");
+    Origin::construct(role, ordinal, &bounds, &storage).expect("origin")
 }
