@@ -196,9 +196,19 @@ impl Serialize for NodeIdentity {
     }
 }
 
+/// Fixed headroom for the wire writer's stack and per-node bookkeeping.
+const WORKSPACE_HEADROOM_BYTES: u64 = 64 * 1024;
+/// Live copies of the admitted text the codec holds at once: the growing
+/// buffer with its previous allocation during doubling growth, the retained
+/// key, and the re-encoded canonical text in `from_text`.
+const WORKSPACE_TEXT_MULTIPLE: u64 = 8;
+
 /// Supplies the kernel's value limits and storage owner from the owner byte
-/// limits: every node text size dimension is bounded by the smaller string and
-/// output byte limit, and live storage by the larger input and output limit.
+/// limits. Every node text size dimension is bounded by the smaller string and
+/// output byte limit. The workspace is sized from that admitted text bound
+/// (a fixed multiple plus fixed headroom), not from the document limits, so a
+/// text the byte checks admit is never refused for lack of workspace and the
+/// workspace cannot grow with an unrelated document limit.
 fn kernel_context(limits: Limits) -> (Bounds, StorageBudget) {
     let effective = limits.effective();
     let text = to_u64(effective.max_string_bytes.min(effective.max_output_bytes));
@@ -212,7 +222,9 @@ fn kernel_context(limits: Limits) -> (Bounds, StorageBudget) {
         unit_edges: text,
         value_occurrences: text,
     };
-    let live = to_u64(effective.max_input_bytes.max(effective.max_output_bytes));
+    let live = text
+        .saturating_mul(WORKSPACE_TEXT_MULTIPLE)
+        .saturating_add(WORKSPACE_HEADROOM_BYTES);
     (
         Bounds::new(value_limits, Cancel::new()),
         StorageBudget::new(StorageClass::Workspace, live),
@@ -223,12 +235,12 @@ fn to_u64(value: usize) -> u64 {
     u64::try_from(value).unwrap_or(u64::MAX)
 }
 
-/// A value-limit or storage stop is a resource refusal; any other stop is an
-/// invalid selection.
+/// A value-limit or storage stop is a resource refusal; a cancellation or
+/// semantic refusal is an invalid selection.
 fn stop_error(stop: &Stop, message: &'static str) -> Error {
     let code = match stop {
         Stop::ValueLimit { .. } | Stop::Physical(_) => ErrorCode::ResourceIncomplete,
-        _ => ErrorCode::InvalidSelection,
+        Stop::Cancelled { .. } | Stop::Semantic(_) => ErrorCode::InvalidSelection,
     };
     Error::new(code, message, Usage::default())
 }
@@ -1067,6 +1079,26 @@ mod tests {
         )
         .expect("key");
         NodeIdentity::from_key(key, Limits::owner_max()).expect("node")
+    }
+
+    #[test]
+    fn storage_stop_is_a_resource_refusal() {
+        let key = test_key(
+            "Checkout",
+            vec![filament_exact::PathSegment::Text("model".to_owned())],
+            7,
+        )
+        .expect("key");
+        let (bounds, _) = kernel_context(Limits::owner_max());
+        let storage = StorageBudget::new(StorageClass::Workspace, 1);
+        let stop = filament_exact::node_wire::node_key_to_text(&key, &bounds, &storage)
+            .map(|text| text.as_str().to_owned())
+            .unwrap_err();
+        assert!(matches!(stop, Stop::Physical(_)), "{stop:?}");
+        assert_eq!(
+            stop_error(&stop, "node identity cannot be encoded").code(),
+            ErrorCode::ResourceIncomplete
+        );
     }
 
     fn test_key(

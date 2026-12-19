@@ -8,6 +8,9 @@ use filament_exact::{NodeKey, PathSegment};
 use filament_observation::authority::{progress::NodeIdentity, ErrorCode, Limits};
 use ix_trace_rs::trace;
 
+mod support;
+use support::node_key;
+
 /// Each level names the previous level twice, so the canonical text doubles
 /// per level while the key shares its storage and stays small.
 fn doubling_key(levels: usize) -> NodeKey {
@@ -68,24 +71,23 @@ fn key_without_escapes_is_admitted_at_the_exact_output_bound() {
     );
 }
 
-/// Builds a key under limits no test input approaches.
-fn node_key(
-    package: &str,
-    path: Vec<PathSegment>,
-    ordinal: u64,
-) -> Result<NodeKey, filament_exact::Stop> {
-    let max = u64::from(u32::MAX);
-    let limits = filament_exact::ValueLimits {
-        integer_bits: max,
-        decimal_digits: max,
-        scale_expansion: max,
-        text_input_bytes: max,
-        text_scalars: max,
-        normalized_scalars: max,
-        unit_edges: max,
-        value_occurrences: max,
-    };
-    let bounds = filament_exact::Bounds::new(limits, filament_exact::Cancel::new());
-    let storage = filament_exact::StorageBudget::new(filament_exact::StorageClass::Workspace, max);
-    NodeKey::construct(package.to_owned(), path, ordinal, &bounds, &storage)
+#[test]
+#[trace("TC-004", "FR-004-AC-4")]
+fn exact_fit_text_is_admitted_under_tight_document_limits() {
+    for levels in 0..=6 {
+        let key = doubling_key(levels);
+        let text = NodeIdentity::from_key(key.clone(), Limits::owner_max())
+            .expect("owner maximum")
+            .as_str()
+            .to_owned();
+        let mut limits = Limits::owner_max();
+        let encoded = serde_json::to_string(&text).expect("JSON string").len() - 2;
+        limits.max_string_bytes = encoded;
+        limits.max_input_bytes = encoded;
+        limits.max_output_bytes = text.len();
+        let from_key = NodeIdentity::from_key(key, limits).expect("exact fit from key");
+        assert_eq!(from_key.as_str(), text);
+        let from_text = NodeIdentity::from_text(&text, limits).expect("exact fit from text");
+        assert_eq!(from_text.as_str(), text);
+    }
 }
