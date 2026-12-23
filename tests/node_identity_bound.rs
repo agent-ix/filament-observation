@@ -91,3 +91,28 @@ fn exact_fit_text_is_admitted_under_tight_document_limits() {
         assert_eq!(from_text.as_str(), text);
     }
 }
+
+#[test]
+#[trace("TC-004", "FR-004-AC-4")]
+fn wide_path_round_trips_at_both_limits() {
+    // One past a power of two, where the kernel's segment list has just
+    // doubled and holds the most storage per byte of text.
+    for (segments, exact_limits) in [(131_073, false), (2_049, true)] {
+        let path = (0..segments)
+            .map(|_| PathSegment::Text("x".to_owned()))
+            .collect();
+        let key = node_key("Checkout", path, 7).expect("key");
+        let owner =
+            NodeIdentity::from_key(key.clone(), Limits::owner_max()).expect("owner maximum");
+        let text = owner.as_str();
+        let mut limits = Limits::owner_max();
+        if exact_limits {
+            limits.max_string_bytes = serde_json::to_string(text).expect("JSON string").len() - 2;
+            limits.max_output_bytes = text.len();
+        }
+        let from_key = NodeIdentity::from_key(key, limits).expect("from key");
+        assert_eq!(from_key.as_str(), text);
+        let from_text = NodeIdentity::from_text(text, limits).expect("from text");
+        assert_eq!(from_text, from_key);
+    }
+}

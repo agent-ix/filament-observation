@@ -198,16 +198,17 @@ impl Serialize for NodeIdentity {
 
 /// Fixed headroom for the wire writer's stack and per-node bookkeeping.
 const WORKSPACE_HEADROOM_BYTES: u64 = 64 * 1024;
-/// Live copies of the admitted text the codec holds at once: the growing
-/// buffer with its previous allocation during doubling growth, the retained
-/// key, and the re-encoded canonical text in `from_text`.
-const WORKSPACE_TEXT_MULTIPLE: u64 = 8;
+/// Workspace bytes per admitted text byte. The codec's storage grows with the
+/// number of path segments and nodes, not only with the text: a one-character
+/// segment is 4 bytes of text and needs about 72 bytes of segment entries just
+/// after the parser's segment list doubles, on top of the key built from it and
+/// the re-encoded canonical text in `from_text`.
+const WORKSPACE_TEXT_MULTIPLE: u64 = 64;
 
 /// Supplies the kernel's value limits and storage owner from the owner byte
 /// limits. Every node text size dimension is bounded by the smaller string and
 /// output byte limit. The workspace is sized from that admitted text bound
-/// (a fixed multiple plus fixed headroom), not from the document limits, so a
-/// text the byte checks admit is never refused for lack of workspace and the
+/// (a fixed multiple plus fixed headroom), not from the document limits, so the
 /// workspace cannot grow with an unrelated document limit.
 fn kernel_context(limits: Limits) -> (Bounds, StorageBudget) {
     let effective = limits.effective();
