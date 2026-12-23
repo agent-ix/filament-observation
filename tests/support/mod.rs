@@ -55,3 +55,39 @@ pub fn order(producer: &AdmittedStaticBundle, identity: &str) -> QualifiedSubjec
 pub fn shipment(producer: &AdmittedStaticBundle, identity: &str) -> QualifiedSubject {
     subject(producer, SHIPMENT_KIND, identity)
 }
+
+/// Kernel bounds and storage no test input approaches.
+fn generous_kernel() -> (filament_exact::Bounds, filament_exact::StorageBudget) {
+    let max = u64::from(u32::MAX);
+    let limits = filament_exact::ValueLimits {
+        integer_bits: max,
+        decimal_digits: max,
+        scale_expansion: max,
+        text_input_bytes: max,
+        text_scalars: max,
+        normalized_scalars: max,
+        unit_edges: max,
+        value_occurrences: max,
+    };
+    (
+        filament_exact::Bounds::new(limits, filament_exact::Cancel::new()),
+        filament_exact::StorageBudget::new(filament_exact::StorageClass::Workspace, max),
+    )
+}
+
+/// Builds a node key through the kernel's public bounded constructor.
+pub fn node_key(
+    package: &str,
+    path: Vec<filament_exact::PathSegment>,
+    ordinal: u64,
+) -> Result<filament_exact::NodeKey, filament_exact::Stop> {
+    let (bounds, storage) = generous_kernel();
+    filament_exact::NodeKey::construct(package.to_owned(), path, ordinal, &bounds, &storage)
+}
+
+/// Builds an occurrence key through the kernel's public bounded constructors.
+pub fn claim_origin(role: &str, ordinal: u64) -> filament_exact::Origin {
+    let (bounds, storage) = generous_kernel();
+    let role = filament_exact::Role::construct(role.to_owned(), &bounds, &storage).expect("role");
+    filament_exact::Origin::construct(role, ordinal, &bounds, &storage).expect("origin")
+}

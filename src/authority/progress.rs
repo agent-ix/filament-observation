@@ -3,7 +3,9 @@
 
 //! `filament.observation.progress-assertion/v1` owner artifact.
 
-use filament_exact::{NodeKey, Origin};
+use filament_exact::{
+    Bounds, Cancel, NodeKey, Origin, Stop, StorageBudget, StorageClass, ValueLimits,
+};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 #[cfg(test)]
@@ -52,13 +54,11 @@ impl NodeIdentity {
     /// Encodes a real structural node key under owner byte limits.
     pub fn from_key(key: NodeKey, limits: Limits) -> Result<Self> {
         Self::check_key_size(&key, limits)?;
-        let text = filament_exact::node_wire::node_key_to_text(&key).map_err(|_| {
-            Error::new(
-                ErrorCode::InvalidSelection,
-                "node identity cannot be encoded",
-                Usage::default(),
-            )
-        })?;
+        let (bounds, storage) = kernel_context(limits);
+        let text = filament_exact::node_wire::node_key_to_text(&key, &bounds, &storage)
+            .map_err(|stop| stop_error(&stop, "node identity cannot be encoded"))?
+            .as_str()
+            .to_owned();
         Self::check_size(&text, limits)?;
         Ok(Self { key, text })
     }
@@ -66,20 +66,13 @@ impl NodeIdentity {
     /// Reads canonical structural node text, refusing malformed and noncanonical forms.
     pub fn from_text(text: &str, limits: Limits) -> Result<Self> {
         Self::check_size(text, limits)?;
-        let key = filament_exact::node_wire::node_key_from_text(text).map_err(|_| {
-            Error::new(
-                ErrorCode::InvalidSelection,
-                "node identity has invalid structural components",
-                Usage::default(),
-            )
-        })?;
-        let canonical = filament_exact::node_wire::node_key_to_text(&key).map_err(|_| {
-            Error::new(
-                ErrorCode::InvalidSelection,
-                "node identity cannot be encoded",
-                Usage::default(),
-            )
-        })?;
+        let (bounds, storage) = kernel_context(limits);
+        let key = filament_exact::node_wire::node_key_from_text(text, &bounds, &storage)
+            .map_err(|stop| stop_error(&stop, "node identity has invalid structural components"))?;
+        let canonical = filament_exact::node_wire::node_key_to_text(&key, &bounds, &storage)
+            .map_err(|stop| stop_error(&stop, "node identity cannot be encoded"))?
+            .as_str()
+            .to_owned();
         if canonical != text {
             return Err(Error::new(
                 ErrorCode::NonCanonical,
@@ -203,6 +196,56 @@ impl Serialize for NodeIdentity {
     }
 }
 
+/// Fixed headroom for the wire writer's stack and per-node bookkeeping.
+const WORKSPACE_HEADROOM_BYTES: u64 = 64 * 1024;
+/// Workspace bytes per admitted text byte. The codec's storage grows with the
+/// number of path segments and nodes, not only with the text: a one-character
+/// segment is 4 bytes of text and needs about 72 bytes of segment entries just
+/// after the parser's segment list doubles, on top of the key built from it and
+/// the re-encoded canonical text in `from_text`.
+const WORKSPACE_TEXT_MULTIPLE: u64 = 64;
+
+/// Supplies the kernel's value limits and storage owner from the owner byte
+/// limits. Every node text size dimension is bounded by the smaller string and
+/// output byte limit. The workspace is sized from that admitted text bound
+/// (a fixed multiple plus fixed headroom), not from the document limits, so the
+/// workspace cannot grow with an unrelated document limit.
+fn kernel_context(limits: Limits) -> (Bounds, StorageBudget) {
+    let effective = limits.effective();
+    let text = to_u64(effective.max_string_bytes.min(effective.max_output_bytes));
+    let value_limits = ValueLimits {
+        integer_bits: text,
+        decimal_digits: text,
+        scale_expansion: text,
+        text_input_bytes: text,
+        text_scalars: text,
+        normalized_scalars: text,
+        unit_edges: text,
+        value_occurrences: text,
+    };
+    let live = text
+        .saturating_mul(WORKSPACE_TEXT_MULTIPLE)
+        .saturating_add(WORKSPACE_HEADROOM_BYTES);
+    (
+        Bounds::new(value_limits, Cancel::new()),
+        StorageBudget::new(StorageClass::Workspace, live),
+    )
+}
+
+fn to_u64(value: usize) -> u64 {
+    u64::try_from(value).unwrap_or(u64::MAX)
+}
+
+/// A value-limit or storage stop is a resource refusal; a cancellation or
+/// semantic refusal is an invalid selection.
+fn stop_error(stop: &Stop, message: &'static str) -> Error {
+    let code = match stop {
+        Stop::ValueLimit { .. } | Stop::Physical(_) => ErrorCode::ResourceIncomplete,
+        Stop::Cancelled { .. } | Stop::Semantic(_) => ErrorCode::InvalidSelection,
+    };
+    Error::new(code, message, Usage::default())
+}
+
 impl<'de> Deserialize<'de> for NodeIdentity {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
         let text = String::deserialize(deserializer)?;
@@ -278,10 +321,12 @@ impl<'de> Deserialize<'de> for ClaimOccurrence {
             return Err(serde::de::Error::custom("invalid claim occurrence"));
         }
         let ordinal = wire.ordinal.parse().map_err(serde::de::Error::custom)?;
-        Ok(Self::new(
-            wire.clause_node,
-            &Origin::new(filament_exact::Role::new(wire.role), ordinal),
-        ))
+        let (bounds, storage) = kernel_context(Limits::owner_max());
+        let role = filament_exact::Role::construct(wire.role, &bounds, &storage)
+            .map_err(|stop| serde::de::Error::custom(format!("{stop:?}")))?;
+        let occurrence = Origin::construct(role, ordinal, &bounds, &storage)
+            .map_err(|stop| serde::de::Error::custom(format!("{stop:?}")))?;
+        Ok(Self::new(wire.clause_node, &occurrence))
     }
 }
 
@@ -993,13 +1038,17 @@ mod tests {
 
     #[test]
     fn key_guard_admits_exact_canonical_length_and_refuses_one_under() {
-        let key = NodeKey::new(
+        let key = test_key(
             "Checkout",
             vec![filament_exact::PathSegment::Text("model".to_owned())],
             7,
         )
         .expect("key");
-        let text = filament_exact::node_wire::node_key_to_text(&key).expect("canonical text");
+        let (bounds, storage) = kernel_context(Limits::owner_max());
+        let text = filament_exact::node_wire::node_key_to_text(&key, &bounds, &storage)
+            .expect("canonical text")
+            .as_str()
+            .to_owned();
         let mut limits = Limits::owner_max();
         limits.max_string_bytes = text.len();
         NodeIdentity::check_key_size(&key, limits).expect("exact string bound");
@@ -1024,7 +1073,7 @@ mod tests {
     }
 
     fn node(label: &str) -> NodeIdentity {
-        let key = NodeKey::new(
+        let key = test_key(
             "Checkout",
             vec![filament_exact::PathSegment::Text(label.to_owned())],
             0,
@@ -1033,12 +1082,45 @@ mod tests {
         NodeIdentity::from_key(key, Limits::owner_max()).expect("node")
     }
 
+    #[test]
+    fn storage_stop_is_a_resource_refusal() {
+        let key = test_key(
+            "Checkout",
+            vec![filament_exact::PathSegment::Text("model".to_owned())],
+            7,
+        )
+        .expect("key");
+        let (bounds, _) = kernel_context(Limits::owner_max());
+        let storage = StorageBudget::new(StorageClass::Workspace, 1);
+        let stop = filament_exact::node_wire::node_key_to_text(&key, &bounds, &storage)
+            .map(|text| text.as_str().to_owned())
+            .unwrap_err();
+        assert!(matches!(stop, Stop::Physical(_)), "{stop:?}");
+        assert_eq!(
+            stop_error(&stop, "node identity cannot be encoded").code(),
+            ErrorCode::ResourceIncomplete
+        );
+    }
+
+    fn test_key(
+        package: &str,
+        path: Vec<filament_exact::PathSegment>,
+        ordinal: u64,
+    ) -> std::result::Result<NodeKey, Stop> {
+        let (bounds, storage) = kernel_context(Limits::owner_max());
+        NodeKey::construct(package.to_owned(), path, ordinal, &bounds, &storage)
+    }
+
+    fn origin(role: &str, ordinal: u64) -> Origin {
+        let (bounds, storage) = kernel_context(Limits::owner_max());
+        let role =
+            filament_exact::Role::construct(role.to_owned(), &bounds, &storage).expect("role");
+        Origin::construct(role, ordinal, &bounds, &storage).expect("origin")
+    }
+
     fn row(source: TimeSource) -> AssociationRow {
         AssociationRow {
-            claim: ClaimOccurrence::new(
-                node("clause"),
-                &Origin::new(filament_exact::Role::new("claim"), 2),
-            ),
+            claim: ClaimOccurrence::new(node("clause"), &origin("claim", 2)),
             model: "model:checkout".to_owned(),
             model_node: node("model"),
             observation_clock: "clock:event-time".to_owned(),
