@@ -13,4 +13,4 @@ figures-check:
 
 .PHONY: test
 test:
-	cargo test --locked
+	cargo test --locked --all-features
