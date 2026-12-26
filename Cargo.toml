@@ -22,7 +22,7 @@ test-support = []
 
 [dependencies]
 filament-canonical = { version = "=0.3.3", git = "https://github.com/agent-ix/filament-canonical", tag = "filament-canonical-v0.3.3", features = ["serde_json"] }
-filament-exact = { git = "https://github.com/agent-ix/filament-exact", rev = "58dfc5dd0c323e3af583e5ed8f2d82542f0ffb7d", features = ["json"] }
+filament-exact = { git = "https://github.com/agent-ix/filament-exact", rev = "595d0c46d60aa268370336c81f19a2e585ebc460", features = ["json"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = { version = "=1.0.157", features = ["raw_value"] }
 sha2 = "=0.10.9"
