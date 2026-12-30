@@ -6,6 +6,7 @@
 use filament_exact::{
     Bounds, Cancel, NodeKey, Origin, Stop, StorageBudget, StorageClass, ValueLimits,
 };
+use ix_trace_rs::implements;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 #[cfg(test)]
@@ -315,6 +316,7 @@ impl Serialize for ClaimOccurrence {
 }
 
 impl<'de> Deserialize<'de> for ClaimOccurrence {
+    #[implements("FR-006-AC-9")]
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
         let wire = ClaimOccurrenceWire::deserialize(deserializer)?;
         if wire.role.trim().is_empty() || !valid_natural_decimal(&wire.ordinal) {
