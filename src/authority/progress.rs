@@ -6,6 +6,7 @@
 use filament_exact::{
     Bounds, Cancel, NodeKey, Origin, Stop, StorageBudget, StorageClass, ValueLimits,
 };
+use ix_trace_rs::implements;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 #[cfg(test)]
@@ -315,6 +316,7 @@ impl Serialize for ClaimOccurrence {
 }
 
 impl<'de> Deserialize<'de> for ClaimOccurrence {
+    #[implements("FR-006-AC-9")]
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
         let wire = ClaimOccurrenceWire::deserialize(deserializer)?;
         if wire.role.trim().is_empty() || !valid_natural_decimal(&wire.ordinal) {
@@ -324,8 +326,7 @@ impl<'de> Deserialize<'de> for ClaimOccurrence {
         let (bounds, storage) = kernel_context(Limits::owner_max());
         let role = filament_exact::Role::construct(wire.role, &bounds, &storage)
             .map_err(|stop| serde::de::Error::custom(format!("{stop:?}")))?;
-        let occurrence = Origin::construct(role, ordinal, &bounds, &storage)
-            .map_err(|stop| serde::de::Error::custom(format!("{stop:?}")))?;
+        let occurrence = Origin::construct(role, ordinal);
         Ok(Self::new(wire.clause_node, &occurrence))
     }
 }
@@ -1115,7 +1116,7 @@ mod tests {
         let (bounds, storage) = kernel_context(Limits::owner_max());
         let role =
             filament_exact::Role::construct(role.to_owned(), &bounds, &storage).expect("role");
-        Origin::construct(role, ordinal, &bounds, &storage).expect("origin")
+        Origin::construct(role, ordinal)
     }
 
     fn row(source: TimeSource) -> AssociationRow {

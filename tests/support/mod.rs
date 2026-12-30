@@ -89,5 +89,5 @@ pub fn node_key(
 pub fn claim_origin(role: &str, ordinal: u64) -> filament_exact::Origin {
     let (bounds, storage) = generous_kernel();
     let role = filament_exact::Role::construct(role.to_owned(), &bounds, &storage).expect("role");
-    filament_exact::Origin::construct(role, ordinal, &bounds, &storage).expect("origin")
+    filament_exact::Origin::construct(role, ordinal)
 }
