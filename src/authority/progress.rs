@@ -324,8 +324,7 @@ impl<'de> Deserialize<'de> for ClaimOccurrence {
         let (bounds, storage) = kernel_context(Limits::owner_max());
         let role = filament_exact::Role::construct(wire.role, &bounds, &storage)
             .map_err(|stop| serde::de::Error::custom(format!("{stop:?}")))?;
-        let occurrence = Origin::construct(role, ordinal, &bounds, &storage)
-            .map_err(|stop| serde::de::Error::custom(format!("{stop:?}")))?;
+        let occurrence = Origin::construct(role, ordinal);
         Ok(Self::new(wire.clause_node, &occurrence))
     }
 }
@@ -1115,7 +1114,7 @@ mod tests {
         let (bounds, storage) = kernel_context(Limits::owner_max());
         let role =
             filament_exact::Role::construct(role.to_owned(), &bounds, &storage).expect("role");
-        Origin::construct(role, ordinal, &bounds, &storage).expect("origin")
+        Origin::construct(role, ordinal)
     }
 
     fn row(source: TimeSource) -> AssociationRow {
